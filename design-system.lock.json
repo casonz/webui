@@ -1,0 +1,9 @@
+{
+  "name": "team-web-design",
+  "version": "0.2.0",
+  "status": "pilot",
+  "theme": "teal",
+  "appearance": ["light", "dark"],
+  "skill": "skills/team-web-design",
+  "updated": "2026-11-11"
+}

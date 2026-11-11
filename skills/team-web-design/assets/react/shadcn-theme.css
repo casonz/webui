@@ -1,0 +1,21 @@
+/* Import after tokens.css; use data-theme="light|dark" on the theme container. */
+[data-theme="light"],[data-theme="dark"]{
+  --background:var(--canvas);--foreground:var(--ink);
+  --card:var(--surface);--card-foreground:var(--ink);
+  --popover:var(--surface);--popover-foreground:var(--ink);
+  --primary:var(--theme-accent);--primary-foreground:var(--on-accent);
+  --secondary:var(--strong);--secondary-foreground:var(--on-strong);
+  --muted:var(--surface-soft);--muted-foreground:var(--text-secondary);
+  --accent:var(--theme-tint);--accent-foreground:var(--ink);
+  --destructive:var(--danger);--destructive-foreground:var(--on-danger);
+  --border:var(--line);--input:var(--control-border);--ring:var(--focus);
+  --radius:var(--radius-control);font-family:var(--font-sans);
+}
+
+/* Filled surfaces replace borders and focus rings inside the theme. */
+[data-theme="light"] *,[data-theme="light"] *::before,[data-theme="light"] *::after,
+[data-theme="dark"] *,[data-theme="dark"] *::before,[data-theme="dark"] *::after{border-style:none}
+[data-theme] :is(input,select,textarea){background:var(--surface-soft);box-shadow:none}
+[data-theme] :is(input,select,textarea)[aria-invalid="true"]{background:var(--danger-soft);color:var(--danger);box-shadow:none}
+[data-theme] :focus-visible{outline:none;background:var(--focus)!important;color:var(--on-focus)!important;box-shadow:none!important}
+[data-theme] :focus-visible::placeholder{color:var(--on-focus);opacity:1}

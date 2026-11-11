@@ -1,0 +1,38 @@
+<!-- Fragments, not a page template. Load tokens.css and web.css. -->
+<!-- Independent object: omit the card wrapper for ordinary prose. -->
+<article class="card stack-sm">
+  <h3>项目资料</h3>
+  <p class="muted">集中查看这个项目的说明与参考。</p>
+  <a href="#project-details">查看资料</a>
+</article>
+
+<!-- Labeled input and explicit feedback. Add aria-invalid only on failure. -->
+<div class="field">
+  <label for="project-name">项目名称</label>
+  <input class="input" id="project-name" name="project-name" aria-describedby="project-hint" autocomplete="off">
+  <span class="muted small" id="project-hint">使用便于团队识别的名称。</span>
+</div>
+
+<!-- Action hierarchy -->
+<div class="cluster">
+  <button class="btn" type="submit">保存修改</button>
+  <button class="btn secondary" type="button">取消</button>
+</div>
+
+<!-- Status pairs include text, not color alone. -->
+<span class="badge success">已完成</span>
+<span class="badge warning">进行中</span>
+<span class="badge danger">需处理</span>
+<span class="badge info">文档资料</span>
+
+<!-- Native dialog; load web.js and make the ID unique on the page. -->
+<button class="btn secondary" type="button" data-dialog-open="details-dialog">查看说明</button>
+<dialog class="dialog" id="details-dialog" aria-labelledby="details-title">
+  <div class="cluster between"><h2 id="details-title">使用说明</h2><button class="btn ghost" type="button" data-dialog-close aria-label="关闭说明">关闭</button></div>
+  <p>在此填写实际的说明内容。</p>
+</dialog>
+
+<!-- Phosphor Regular · MIT; retain assets/icons/phosphor/LICENSE. -->
+<div class="cluster">
+  <a class="btn" href="./icons/phosphor/LICENSE" download><svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>查看图标来源说明</a>
+</div>

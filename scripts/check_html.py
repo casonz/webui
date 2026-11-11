@@ -55,9 +55,16 @@ for file, page in pages.items():
         if url.fragment and target in pages:
             assert unquote(url.fragment) in pages[target].ids, f'{file}: missing anchor {link}'
 
-skill = root / 'skills/team-web-design'
-for doc in skill.rglob('*.md'):
+# Check published navigation too: document links must resolve inside the deployment.
+for doc in [*dist.rglob('*.md'), dist / 'llms.txt']:
     for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
-        if not urlsplit(link).scheme:
-            assert (doc.parent / link).exists(), f'{doc}: missing {link}'
-print(f'PASS · {len(pages)} HTML pages · local links / labels / tabs · Skill local references')
+        url = urlsplit(link)
+        if url.scheme or url.netloc:
+            continue
+        assert not url.path.startswith('/'), f'{doc}: link loses deployment prefix: {link}'
+        target = (doc.parent / unquote(url.path)).resolve() if url.path else doc
+        assert target.is_relative_to(dist), f'{doc}: link escapes deployment: {link}'
+        assert target.is_file(), f'{doc}: missing {link}'
+        if url.fragment and target in pages:
+            assert unquote(url.fragment) in pages[target].ids, f'{doc}: missing anchor {link}'
+print(f'PASS · {len(pages)} HTML pages · local links / labels / tabs · published Markdown links / deployment prefix')

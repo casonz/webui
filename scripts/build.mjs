@@ -16,6 +16,7 @@ const components = await readComponents(new URL('../', import.meta.url));
 const index = await readFile(path.join(root, 'site/index.html'), 'utf8');
 await writeFile(path.join(out, 'index.html'), renderComponents(index, components));
 await cp(assetPath,path.join(out,'system'),{recursive:true});
+await cp(path.join(root,'skills/team-web-design'),path.join(out,'skills/team-web-design'),{recursive:true});
 await cp(path.join(root,'examples'),path.join(out,'examples'),{recursive:true});
 await cp(path.join(root,'design-system.lock.json'),path.join(out,'design-system.lock.json'));
 const maintenance = await readFile(path.join(root, 'docs/maintenance.md'), 'utf8');

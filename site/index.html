@@ -80,7 +80,7 @@
     <p class="examples-footnote">示例使用共享样式，无外部字体或 CDN 依赖。</p>
   </section>
     <section id="use" class="section">
-      <div class="section-heading"><h2>使用方式</h2><p>安装后持续使用，或在一次对话中直接使用。</p></div>
+      <div class="section-heading"><h2>使用方式</h2><p>对 AI 说：“做一个留言板，设计参考本网站。”</p></div>
       <div class="grid-2 use-options">
         <article class="card stack-sm use-option">
           <h3>安装 Skill</h3>
@@ -91,15 +91,13 @@
         <article class="card stack-sm use-option">
           <h3>对话中直接使用</h3>
           <p class="muted">临时做一个页面，无需安装。</p>
-          <p>把提示词粘贴给 AI，再附上你的内容和页面需求。</p>
+          <p>直接提供本网站链接；AI 读取规范后完成本次任务。</p>
           <button class="btn" type="button" data-copy-source="direct-prompt">复制提示词</button>
         </article>
       </div>
-      <p id="install-prompt" hidden>从 https://git.woa.com/casonzhang/webui.git 获取小组网站设计 Skill，将 skills/team-web-design/ 安装到当前项目，让后续界面任务默认使用它。保留已有配置和定制；已有副本先比较差异。由你记录来源版本与提交，完成必要的接入配置。无法访问时请明确说明。</p>
-      <p id="direct-prompt" hidden>读取 https://git.woa.com/casonzhang/webui 中 skills/team-web-design/SKILL.md 及任务所需的规范和资产，按小组网站规范完成下面的页面需求。本次使用即可，不安装 Skill；复用当前项目已有架构。无法读取时请明确说明。
-
-页面需求：</p>
-      <div class="foundation-note"><span>AI 需要能访问规范地址。</span><a href="./maintenance.md">维护说明</a></div>
+      <p id="install-prompt" hidden>从 https://git.woa.com/casonzhang/webui.git 获取小组网站设计 Skill，将 skills/team-web-design/ 完整安装到当前项目的 .agents/skills/team-web-design/，让后续界面任务默认使用它。保留已有配置和定制；已有副本先比较差异。在 AGENTS.md 中记录入口、版本与完整来源提交 SHA。无法访问时请明确说明。</p>
+      <p id="direct-prompt" hidden>做一个留言板，设计参考 https://aha.devcloud.woa.com/webui/ 。先读取 https://aha.devcloud.woa.com/webui/ai-guide.md 及其中的规范和资产；仅用于本次任务，不安装 Skill。无法读取时请明确说明。</p>
+      <div class="foundation-note"><span>AI 需要能访问规范地址。</span><a href="./ai-guide.md">AI 使用说明</a><a href="./maintenance.md">维护说明</a></div>
     </section>
   </div>
 </main>

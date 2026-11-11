@@ -23,7 +23,7 @@ const copy = async value => {
 // Each preview uses an explicit foreground/background pair, including in dark mode.
 const colorGroups = [
   ['中性色', [['canvas','ink','画布'],['surface','ink','内容面'],['surface-soft','ink','控件底色'],['surface','muted','次要文字'],['surface','faint','说明文字'],['strong','on-strong','反色强调'],['disabled-bg','disabled-ink','禁用']]],
-  ['主色与交互', [['action','on-action','品牌与主操作 · 100%'],['action-hover','on-action','悬停 · 85%'],['action-pressed','on-action','按下 · 70%'],['brand-soft','on-brand-soft','选中与浅底 · 12%'],['surface','link','链接'],['surface','link-hover','链接悬停'],['focus','on-focus','键盘焦点']]],
+  ['主色与交互', [['action','on-action','品牌与主操作 · 100%'],['action-hover','on-action','悬停 · 85%'],['action-pressed','on-action','按下 · 70%'],['brand-soft','on-brand-soft','选中与浅底 · 12%'],['surface','link','链接'],['surface','link-hover','链接悬停'],['focus','on-focus','非编辑控件焦点 / 输入标签焦点']]],
   ['状态色', [['info-soft','info','信息'],['success-soft','success','成功'],['warning-soft','warning','警告'],['danger-soft','danger','错误'],['danger','on-danger','危险操作']]],
   ['延展色', [['highlight-soft','on-highlight-soft','浅紫 · 按需使用']]]
 ];

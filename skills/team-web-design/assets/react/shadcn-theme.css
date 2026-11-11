@@ -17,5 +17,8 @@
 [data-theme="dark"] *,[data-theme="dark"] *::before,[data-theme="dark"] *::after{border-style:none}
 [data-theme] :is(input,select,textarea){background:var(--surface-soft);box-shadow:none}
 [data-theme] :is(input,select,textarea)[aria-invalid="true"]{background:var(--danger-soft);color:var(--danger);box-shadow:none}
-[data-theme] :focus-visible{outline:none;background:var(--focus)!important;color:var(--on-focus)!important;box-shadow:none!important}
-[data-theme] :focus-visible::placeholder{color:var(--on-focus);opacity:1}
+/* Text editing keeps its surface; the associated field label carries focus. */
+[data-theme] :focus-visible{outline:none;box-shadow:none!important}
+[data-theme] :focus-visible:not(:where(input,select,textarea,[contenteditable])),[data-theme] input:is([type="button"],[type="submit"],[type="reset"],[type="checkbox"],[type="radio"],[type="range"]):focus-visible{background:var(--focus)!important;color:var(--on-focus)!important}
+[data-theme] .field > label{width:fit-content;padding:2px 8px;border-radius:var(--radius-control)}
+[data-theme] .field:has(> :is(input,select,textarea,[contenteditable]):focus) > label{background:var(--focus);color:var(--on-focus)}

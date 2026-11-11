@@ -1,4 +1,0 @@
-interface:
-  display_name: "小组网站设计"
-  short_description: "统一独立 HTML 与 Web 页面风格，复用共享变量、组件和布局规则"
-  default_prompt: "用 $team-web-design 按小组规范完成这个页面，保留真实内容并检查响应式与交互。"

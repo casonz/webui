@@ -1,7 +1,7 @@
-# 小组网站设计规范
+# Aha-web-design
 
 > 独立 HTML 和 Web 页面的设计规则、Token 与组件。版本 0.2.0。
 
 - [AI 使用说明](./ai-guide.md)：先读此入口；默认仅用于本次任务，长期安装需用户明确要求。
-- [完整 Skill](./skills/team-web-design/SKILL.md)：按任务读取其相对链接中的规则与资产。
+- [完整 Skill](./skills/aha-web-design/SKILL.md)：按任务读取其相对链接中的规则与资产。
 - [页面预览](./index.html)：颜色、排版、组件和示例。

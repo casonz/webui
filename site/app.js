@@ -64,7 +64,7 @@ function renderPalette() {
     section.append(heading,grid); return section;
   }));
 }
-document.addEventListener('team-theme-change', renderPalette);
+document.addEventListener('aha-theme-change', renderPalette);
 renderPalette();
 
 const spacingStyle = getComputedStyle(document.documentElement);

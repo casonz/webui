@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 
-export function TeamEmptyState({ title, description, onReset }: {
+export function AhaEmptyState({ title, description, onReset }: {
   title: string; description: string; onReset: () => void;
 }) {
   return <div className="flex flex-col items-center gap-4 py-12 text-center">

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 export async function readComponents(root) {
-  const source = await readFile(new URL('skills/team-web-design/assets/components.html', root), 'utf8');
+  const source = await readFile(new URL('skills/aha-web-design/assets/components.html', root), 'utf8');
   const entries = [...source.matchAll(/<template data-component="([a-z-]+)">\s*([\s\S]*?)\s*<\/template>/g)];
   const components = new Map(entries.map(([, id, html]) => [id, html.trim()]));
   if (components.size !== entries.length || components.size !== 3) throw new Error('Expected three unique component templates');

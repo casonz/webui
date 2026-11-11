@@ -3,21 +3,21 @@
   const media = matchMedia('(prefers-color-scheme: dark)');
   const valid = ['light', 'dark', 'system'];
   let preference = 'system';
-  try { const saved = localStorage.getItem('team-web-appearance'); if (valid.includes(saved)) preference = saved; } catch {}
+  try { const saved = localStorage.getItem('aha-web-appearance'); if (valid.includes(saved)) preference = saved; } catch {}
   function apply() {
     document.documentElement.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
     document.querySelectorAll('[data-appearance-value]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.appearanceValue === preference)));
-    document.dispatchEvent(new Event('team-theme-change'));
+    document.dispatchEvent(new Event('aha-theme-change'));
   }
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-appearance-value]');
     if (!button || !valid.includes(button.dataset.appearanceValue)) return;
     preference = button.dataset.appearanceValue;
-    try { localStorage.setItem('team-web-appearance', preference); } catch {}
+    try { localStorage.setItem('aha-web-appearance', preference); } catch {}
     apply();
   });
   media.addEventListener('change', () => { if (preference === 'system') apply(); });
-  addEventListener('storage', event => { if (event.key === 'team-web-appearance') { preference = valid.includes(event.newValue) ? event.newValue : 'system'; apply(); } });
+  addEventListener('storage', event => { if (event.key === 'aha-web-appearance') { preference = valid.includes(event.newValue) ? event.newValue : 'system'; apply(); } });
   apply();
 })();
 /* Native HTML only. Native dialog handles focus trapping and Escape. */

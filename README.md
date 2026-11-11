@@ -1,4 +1,4 @@
-# 小组网站设计规范
+# Aha-web-design
 
 亮蓝主色、苹方优先、明暗双模式。用于独立 HTML 和 Web 页面。
 
@@ -12,11 +12,11 @@
 
 ## 长期使用
 
-需要后续界面任务默认遵循规范时，复制下面的话给 AI，安装一次即可：
+需要经常使用时，复制下面的话给 WorkBuddy、CodeBuddy 等 AI 工具，按用户级安装一次，供不同项目复用：
 
-> 从 https://git.woa.com/casonzhang/webui.git 获取小组网站设计 Skill，将 skills/team-web-design/ 完整安装到当前项目的 .agents/skills/team-web-design/，让后续界面任务默认使用它。保留已有配置和定制；已有副本先比较差异。在 AGENTS.md 中记录入口、版本与完整来源提交 SHA。无法访问时请明确说明。
+> 从 https://git.woa.com/casonzhang/webui.git 获取Aha-web-design Skill（skills/aha-web-design/），按当前工具支持的方式安装为用户级 Skill，供不同项目复用，无需逐项目安装。先确认当前工具的技能目录或导入方式，完整保留 SKILL.md、references/ 和 assets/；已有副本先比较差异，保留配置与定制，不直接覆盖。记录版本与完整来源提交 SHA，验证工具能够发现该 Skill，并告知安装位置和调用方式。后续相关界面任务优先使用它，遵循用户明确要求与项目约束。不修改当前项目的 AGENTS.md，不自动追随远程更新。若只能手动导入，请生成完整技能包并说明导入步骤；无法访问、安装或验证时如实说明。
 
-安装后使用本地副本，无需每次提供网址，不自动追随线上更新。
+安装后使用本地副本，无需每次提供网址，不自动追随线上更新。“一次”指当前工具与安装环境；换工具或设备时需确认是否已安装。Skill 的自动调用取决于工具和任务，必要时直接说“用Aha-web-design”。
 
 ## 为什么 AI 可以通过一个链接使用规范
 
@@ -36,7 +36,7 @@
 
 首页通过普通链接提供 [AI 使用说明](site/ai-guide.md)，其中列出规范、页面模式、组件与资产的读取路径。[llms.txt](site/llms.txt) 提供补充导航，不假设所有 AI 都会自动发现或遵循它。
 
-[SKILL.md](skills/team-web-design/SKILL.md) 组织读取顺序：先读视觉规范，再按页面任务选择模式；已有 React 项目再读 React 接入说明。这样不用在每次提示词里重复整套规则，也避免每个小任务都加载所有资料。
+[SKILL.md](skills/aha-web-design/SKILL.md) 组织读取顺序：先读视觉规范，再按页面任务选择模式；已有 React 项目再读 React 接入说明。这样不用在每次提示词里重复整套规则，也避免每个小任务都加载所有资料。
 
 ### 规则和资产一起交付
 
@@ -44,19 +44,19 @@
 
 | 内容 | 来源 | 作用 |
 | --- | --- | --- |
-| 执行入口 | [SKILL.md](skills/team-web-design/SKILL.md) | 组织规则、资产选择和交付流程 |
-| 视觉与布局判断 | [视觉规范](skills/team-web-design/references/design.md)、[页面模式](skills/team-web-design/references/patterns.md) | 说明如何把规范用于不同内容 |
-| 设计数值 | [tokens.json](skills/team-web-design/assets/tokens.json) | 统一颜色、字号、间距与圆角 |
-| 原生实现 | [web.css](skills/team-web-design/assets/web.css)、[web.js](skills/team-web-design/assets/web.js) | 复用样式及交互行为 |
-| 组件模板 | [components.html](skills/team-web-design/assets/components.html) | 提供可读取源码、可预览、可复制的组件 |
-| React 接入 | [react.md](skills/team-web-design/references/react.md) | 复用目标项目已有组件与主题体系 |
-| 验证要求 | [review.md](skills/team-web-design/references/review.md) | 指导实际页面的内容、视觉与交互检查 |
+| 执行入口 | [SKILL.md](skills/aha-web-design/SKILL.md) | 组织规则、资产选择和交付流程 |
+| 视觉与布局判断 | [视觉规范](skills/aha-web-design/references/design.md)、[页面模式](skills/aha-web-design/references/patterns.md) | 说明如何把规范用于不同内容 |
+| 设计数值 | [tokens.json](skills/aha-web-design/assets/tokens.json) | 统一颜色、字号、间距与圆角 |
+| 原生实现 | [web.css](skills/aha-web-design/assets/web.css)、[web.js](skills/aha-web-design/assets/web.js) | 复用样式及交互行为 |
+| 组件模板 | [components.html](skills/aha-web-design/assets/components.html) | 提供可读取源码、可预览、可复制的组件 |
+| React 接入 | [react.md](skills/aha-web-design/references/react.md) | 复用目标项目已有组件与主题体系 |
+| 验证要求 | [review.md](skills/aha-web-design/references/review.md) | 指导实际页面的内容、视觉与交互检查 |
 
 ### 展示、复制与实现共用来源
 
 `tokens.json` 是设计数值来源，`tokens.css` 由构建生成。组件演示只维护 `components.html` 中的模板：构建用它生成首页预览，复制按钮读取同一份初始模板内容。修改预览中的状态不会污染复制结果。
 
-网站构建同时发布完整 `skills/team-web-design/`，其中保留文档、资产、图标与许可证的相对路径。现有预览使用的 `system/` 也从同一份资产生成。两条发布路径不分别维护，检查器会逐文件比对源文件和生成物。
+网站构建同时发布完整 `skills/aha-web-design/`，其中保留文档、资产、图标与许可证的相对路径。现有预览使用的 `system/` 也从同一份资产生成。两条发布路径不分别维护，检查器会逐文件比对源文件和生成物。
 
 这让展示站与 AI 使用的代码保持同步。维护时修改源文件并重新构建，不直接修改生成的 CSS 或 `dist/`。
 
@@ -64,7 +64,7 @@
 
 **临时使用**：AI 从网站读取规范和必要资产，完成当前页面任务；默认不安装 Skill，不修改目标项目的 `AGENTS.md`。需要的资产保存在目标项目中，单文件 HTML 按约定内联，不让交付页面依赖规范网站在线运行。文档相对链接保留 `/webui/` 等部署前缀。
 
-**长期使用**：用户明确要求“安装规范”或“以后默认使用”后，AI 从 Git 获取完整 Skill，在目标项目 `AGENTS.md` 中记录入口、版本和完整来源提交 SHA。后续按本地副本执行；升级前比较来源提交差异，保留项目定制，不静默追随线上更新。
+**长期使用**：用户明确要求“安装规范”或“以后默认使用”后，AI 从 Git 获取完整 Skill，按当前工具支持的方式安装到用户级范围，记录版本与完整来源提交 SHA，并验证可发现和调用。默认不修改项目 `AGENTS.md`。只有需要团队共享、固定项目版本或项目定制时，才按项目安装并记录入口和来源。后续按本地副本执行；升级前比较来源提交差异，保留已有定制，不静默追随线上更新。
 
 两种方式均复用目标项目已有架构、依赖和组件。规范接入不要求更换框架，也不授予提交、推送或部署权限。
 
@@ -74,7 +74,7 @@
 2. **修改对应来源**：数值改 Token，组件改模板，使用判断改规则；导航文档链接到正式来源，不另复制一份视觉规则。
 3. **构建并检查**：运行 `npm run build` 和 `npm run check`；修改检查器时再运行 `npm run test:design`。检查覆盖生成物同步、发布文档链接、部署路径边界、设计约束和 HTML 引用等。
 4. **验证真实使用**：检查受影响的预览与复制内容，以及必要的明暗主题、移动布局和交互。目标业务项目仍使用自身构建与检查流程，安装 Skill 不会自动接入本仓库检查器。
-5. **按版本分发**：规范当前版本为 **0.2.0 / pilot**。目标项目记录来源提交后，升级才有可比较、可追踪的依据。
+5. **按版本分发**：规范当前版本为 **0.2.0 / pilot**。安装记录保留版本与来源提交，升级才有可比较、可追踪的依据。
 
 ## 能力与验证边界
 
@@ -84,4 +84,4 @@
 
 本文描述仓库已实现的接入方式；线上网站需部署对应构建后才具备这些入口和资源。
 
-[维护说明](docs/maintenance.md) · [视觉规范](skills/team-web-design/references/design.md)
+[维护说明](docs/maintenance.md) · [视觉规范](skills/aha-web-design/references/design.md)

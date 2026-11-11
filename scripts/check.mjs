@@ -6,12 +6,12 @@ import { spawnSync } from 'node:child_process';
 import { readComponents, renderComponents } from './components.mjs';
 import { renderTokens } from './tokens.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const assets=path.join(root,'skills/team-web-design/assets');
+const assets=path.join(root,'skills/aha-web-design/assets');
 const tokens=JSON.parse(await readFile(path.join(assets,'tokens.json'),'utf8'));
 const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
 const lock=JSON.parse(await readFile(path.join(root,'design-system.lock.json'),'utf8'));
 const instructions = await readFile(path.join(root, 'AGENTS.md'), 'utf8');
-assert.ok(instructions.includes('skills/team-web-design/SKILL.md'), 'Missing default Skill entry point');
+assert.ok(instructions.includes('skills/aha-web-design/SKILL.md'), 'Missing default Skill entry point');
 const components = await readComponents(new URL('../', import.meta.url));
 const indexSource = await readFile(path.join(root, 'site/index.html'), 'utf8');
 assert.equal(await readFile(path.join(root, 'dist/index.html'), 'utf8'), renderComponents(indexSource, components), 'Stale component previews: run npm run build');
@@ -56,7 +56,7 @@ for(const [mode,colors] of Object.entries(tokens.themes)) {
   for(const [name,value] of Object.entries(colors)) assert.ok(css.includes(`--${name}:${value};`),`Missing ${mode} token: ${name}`);
 }
 async function files(directory){const result=[];for(const entry of await readdir(directory,{withFileTypes:true})){const p=path.join(directory,entry.name);if(entry.isDirectory())result.push(...await files(p));else result.push(p);}return result;}
-for (const [sourceDir, outputDir] of [['site',''], ['examples','examples'], ['skills/team-web-design/assets','system'], ['skills/team-web-design','skills/team-web-design']]) {
+for (const [sourceDir, outputDir] of [['site',''], ['examples','examples'], ['skills/aha-web-design/assets','system'], ['skills/aha-web-design','skills/aha-web-design']]) {
   const base = path.join(root, sourceDir);
   for (const source of await files(base)) {
     const relative = path.relative(base, source);

@@ -1,13 +1,13 @@
 ---
-name: team-web-design
-description: 按统一的亮蓝主色、苹方与明暗主题风格，创建或修改独立 HTML、展示网站与 Web 工具。用于用户要求小组网站规范或项目已接入此规范的界面工作。
+name: aha-web-design
+description: 按统一的亮蓝主色、苹方与明暗主题风格，创建或修改独立 HTML、展示网站与 Web 工具。用于用户要求Aha-web-design或项目已接入此规范的界面工作。
 ---
 
-# 小组网站设计
+# Aha-web-design
 
-版本 **0.2.0 / pilot**。所有路径相对本 Skill 文件夹；资源随 Skill 一起分发。项目内的副本决定版本，不自动拉取远程资产。
+版本 **0.2.0 / pilot**。所有路径相对本 Skill 文件夹；资源随 Skill 一起分发。已安装的本地副本决定版本，不自动拉取远程资产。
 
-来源仓库：[casonzhang/webui](https://git.woa.com/casonzhang/webui)，Git 地址 `https://git.woa.com/casonzhang/webui.git`，仓库目录 `skills/team-web-design/`。安装或升级时获取完整目录并记录来源提交 SHA；升级前比较差异，保留项目已有定制。日常使用读取本地副本，无需联网。
+来源仓库：[casonzhang/webui](https://git.woa.com/casonzhang/webui)，Git 地址 `https://git.woa.com/casonzhang/webui.git`，仓库目录 `skills/aha-web-design/`。安装或升级时获取完整目录并记录来源提交 SHA；升级前比较差异，保留已有定制。日常使用读取本地副本，无需联网。
 
 先读 [视觉规范](references/design.md)，再根据任务读 [页面模式](references/patterns.md)。保留真实内容和已有项目架构；局部修改只调整受影响的区域。
 
@@ -16,7 +16,7 @@ description: 按统一的亮蓝主色、苹方与明暗主题风格，创建或�
 - **独立 HTML**：读取 `assets/tokens.css` 和 `assets/web.css`，按需要复制 `assets/components.html` 中的片段。交付单文件时将 CSS 内联；需要对话框时内联 `assets/web.js`。原生 HTML、系统字体、无运行时外网请求是默认方式。
 - `assets/components.html` 的 `template[data-component]` 是可复用演示来源；复制所需模板内容，不复制 template 外壳。交互演示同时使用 web.js，重复使用前同步修改 ID、标签与 ARIA 引用。规范站预览和复制内容由同一模板产生。
 - **已有 Web 项目**：先确认技术栈、别名和已装组件。复用已有资产；使用本包语义变量定制，不为小幅视觉修改更换框架或组件库。
-- **React + shadcn/ui**：再读 [React 接入](references/react.md)。使用 `assets/react/shadcn-theme.css` 映射颜色，用 `TeamSection.tsx` 和 `TeamEmptyState.tsx` 作为组合示例。缺少 shadcn 配置时，先确认项目依赖与任务范围，再决定是否接入。
+- **React + shadcn/ui**：再读 [React 接入](references/react.md)。使用 `assets/react/shadcn-theme.css` 映射颜色，用 `AhaSection.tsx` 和 `AhaEmptyState.tsx` 作为组合示例。缺少 shadcn 配置时，先确认项目依赖与任务范围，再决定是否接入。
 
 ## 生成时的具体判断
 

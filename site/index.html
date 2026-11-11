@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><script>try{const p=localStorage.getItem('team-web-appearance');document.documentElement.dataset.theme=['light','dark'].includes(p)?p:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch{}</script>
+<head><script>try{const p=localStorage.getItem('aha-web-appearance');document.documentElement.dataset.theme=['light','dark'].includes(p)?p:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch{}</script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="小组网站设计规范：颜色、排版、间距、组件与 AI 接入。">
-  <title>网站设计规范</title>
+  <meta name="description" content="Aha-web-design：颜色、排版、间距、组件与 AI 接入。">
+  <title>Aha-web-design</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./system/tokens.css"><link rel="stylesheet" href="./system/web.css"><link rel="stylesheet" href="./site.css">
   <script src="./system/web.js" defer></script><script src="./app.js" defer></script>
@@ -11,7 +11,7 @@
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site-header no-print"><div class="container header-inner">
-  <a class="brand" href="#main"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>小组设计规范</a>
+  <a class="brand" href="#main"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Aha-web-design</a>
   <div class="header-meta"><div class="appearance-picker" role="group" aria-label="外观"><button type="button" data-appearance-value="light" aria-label="浅色模式" aria-pressed="false"><svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button><button type="button" data-appearance-value="dark" aria-label="深色模式" aria-pressed="false"><svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button><button type="button" data-appearance-value="system" aria-label="跟随系统" aria-pressed="true"><svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"/></svg></button></div><span>0.2.0 · 试用版</span><a href="#use">获取规范 <svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg></a></div>
 </div></header>
 <main id="main" class="container docs-shell">
@@ -19,7 +19,7 @@
     <a href="#foundations">颜色</a><a href="#gradients">渐变</a><a href="#typography">排版</a><a href="#spacing">间距与圆角</a><a href="#icons">图标</a><a href="#components">组件</a><a href="#examples">页面示例</a><a href="#use">使用方式</a>
   </nav></aside>
   <div class="docs-content">
-    <header class="docs-intro"><h1>网站设计规范</h1><p>使用亮蓝主色、苹方与明暗两套主题。适用于独立 HTML 和 Web 项目。</p></header>
+    <header class="docs-intro"><h1>Aha-web-design</h1><p>使用亮蓝主色、苹方与明暗两套主题。适用于独立 HTML 和 Web 项目。</p></header>
     <section id="foundations" class="section">
       <div class="section-heading"><h2>颜色</h2><p>按用途选择成对的背景与文字颜色。品牌与主操作统一使用 #26D0FF 和白字，仅通过品牌蓝透明度区分交互与浅底。</p></div>
       <div id="palette-grid"></div>
@@ -30,7 +30,7 @@
     <section id="typography" class="section">
       <div class="section-heading"><h2>排版</h2><p>中文与英文统一以苹方 PingFang SC 为主；代码使用系统等宽字体。中文行高独立适配阅读。</p></div>
       <div class="font-specimen"><h3>苹方 PingFang SC</h3><p>清晰的内容，自然的秩序。<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p><p class="muted">优先使用本机字体，无需下载字体文件。</p></div><div class="type-demo">
-        <div class="type-row"><div><span>展示标题</span><code>64–90px / 1.18 · 400</code></div><p class="display">网站设计规范</p></div>
+        <div class="type-row"><div><span>展示标题</span><code>64–90px / 1.18 · 400</code></div><p class="display">Aha-web-design</p></div>
         <div class="type-row"><div><span>章节标题</span><code>48px / 窄屏 36px · 400</code></div><p class="type-heading">颜色与排版</p></div>
         <div class="type-row"><div><span>正文</span><code>16px / 1.7 · 400</code></div><p>用于独立 HTML、信息展示网站与交互工具。根据内容结构选择布局，使用统一的颜色、字号与间距。</p></div>
         <div class="type-row"><div><span>长文正文</span><code>18px / 1.7 · 400</code></div><p class="lead reading-sample">长篇汇报与文档使用更舒适的阅读字号，保持自然换行。</p></div><div class="type-row"><div><span>辅助文字</span><code>14px / 1.7 · 400</code></div><p class="small muted">说明、提示与补充信息。保持足够对比度。</p></div>
@@ -84,8 +84,8 @@
       <div class="grid-2 use-options">
         <article class="card stack-sm use-option">
           <h3>安装 Skill</h3>
-          <p class="muted">经常使用，交给 AI 安装一次即可。</p>
-          <p>之后直接说：“用小组网站规范，把这份内容做成网页。”</p>
+          <p class="muted">在当前工具中安装一次，不同项目可复用。</p>
+          <p>之后直接说：“用Aha-web-design，把这份内容做成网页。”</p>
           <button class="btn" type="button" data-copy-source="install-prompt">复制安装提示词</button>
         </article>
         <article class="card stack-sm use-option">
@@ -95,13 +95,13 @@
           <button class="btn" type="button" data-copy-source="direct-prompt">复制提示词</button>
         </article>
       </div>
-      <p id="install-prompt" hidden>从 https://git.woa.com/casonzhang/webui.git 获取小组网站设计 Skill，将 skills/team-web-design/ 完整安装到当前项目的 .agents/skills/team-web-design/，让后续界面任务默认使用它。保留已有配置和定制；已有副本先比较差异。在 AGENTS.md 中记录入口、版本与完整来源提交 SHA。无法访问时请明确说明。</p>
+      <p id="install-prompt" hidden>从 https://git.woa.com/casonzhang/webui.git 获取Aha-web-design Skill（skills/aha-web-design/），按当前工具支持的方式安装为用户级 Skill，供不同项目复用，无需逐项目安装。先确认当前工具的技能目录或导入方式，完整保留 SKILL.md、references/ 和 assets/；已有副本先比较差异，保留配置与定制，不直接覆盖。记录版本与完整来源提交 SHA，验证工具能够发现该 Skill，并告知安装位置和调用方式。后续相关界面任务优先使用它，遵循用户明确要求与项目约束。不修改当前项目的 AGENTS.md，不自动追随远程更新。若只能手动导入，请生成完整技能包并说明导入步骤；无法访问、安装或验证时如实说明。</p>
       <p id="direct-prompt" hidden>做一个留言板，设计参考 https://aha.devcloud.woa.com/webui/ 。先读取 https://aha.devcloud.woa.com/webui/ai-guide.md 及其中的规范和资产；仅用于本次任务，不安装 Skill。无法读取时请明确说明。</p>
       <div class="foundation-note"><span>AI 需要能访问规范地址。</span><a href="./ai-guide.md">AI 使用说明</a><a href="./maintenance.md">维护说明</a></div>
     </section>
   </div>
 </main>
-<footer class="container page-footer"><div class="cluster between"><span>小组设计规范 · 0.2.0</span><a href="./system/tokens.json">Tokens <svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></footer>
+<footer class="container page-footer"><div class="cluster between"><span>Aha-web-design · 0.2.0</span><a href="./system/tokens.json">Tokens <svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog class="dialog" id="copy-dialog" aria-labelledby="copy-dialog-title"><div class="cluster between"><h2 id="copy-dialog-title">手动复制</h2><button class="btn ghost" type="button" data-dialog-close>关闭</button></div><p class="small muted">浏览器未允许剪贴板访问。选中下方内容复制。</p><div class="field"><label for="copy-fallback">待复制内容</label><textarea class="textarea" id="copy-fallback" rows="7" readonly></textarea></div></dialog>
 </body></html>

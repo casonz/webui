@@ -74,7 +74,7 @@ class Styles(HTMLParser):
 
 def check_project(root):
     errors = []
-    assets = root / 'skills/team-web-design/assets'
+    assets = root / 'skills/aha-web-design/assets'
     tokens = json.loads((assets / 'tokens.json').read_text())
     neutral = ('canvas', 'surface', 'surface-soft', 'ink', 'muted', 'faint', 'strong', 'on-strong', 'inverse-muted', 'tint', 'accent-ink')
     for mode, colors in tokens['themes'].items():

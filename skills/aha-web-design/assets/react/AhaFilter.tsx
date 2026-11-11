@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-export function TeamFilter({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+export function AhaFilter({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const id = useId();
   return <div className="field grid gap-2">
     <Label htmlFor={id}>搜索项目</Label>

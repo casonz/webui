@@ -3,13 +3,21 @@ import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { readComponents, renderComponents } from './components.mjs';
+import { renderTokens } from './tokens.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const assets=path.join(root,'skills/team-web-design/assets');
 const tokens=JSON.parse(await readFile(path.join(assets,'tokens.json'),'utf8'));
 const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
 const lock=JSON.parse(await readFile(path.join(root,'design-system.lock.json'),'utf8'));
+const instructions = await readFile(path.join(root, 'AGENTS.md'), 'utf8');
+assert.ok(instructions.includes('skills/team-web-design/SKILL.md'), 'Missing default Skill entry point');
+const components = await readComponents(new URL('../', import.meta.url));
+const indexSource = await readFile(path.join(root, 'site/index.html'), 'utf8');
+assert.equal(await readFile(path.join(root, 'dist/index.html'), 'utf8'), renderComponents(indexSource, components), 'Stale component previews: run npm run build');
 assert.equal(tokens.version,pkg.version);assert.equal(tokens.version,lock.version);
 const css=await readFile(path.join(assets,'tokens.css'),'utf8');
+assert.equal(css, renderTokens(tokens), 'Stale generated tokens.css: run npm run build');
 for(const [name,value] of Object.entries(tokens.colors)) assert.ok(css.includes(`--${name}:${value};`),`Stale CSS: ${name}`);
 function parseColor(value){
   if(/^#[0-9a-f]{6}$/i.test(value))return [...value.slice(1).match(/../g).map(v=>parseInt(v,16)),1];
@@ -33,7 +41,7 @@ for(const [mode,colors] of Object.entries(tokens.themes)) {
     const ratio=contrast(colors[fg],colors[bg],colors.canvas);
     assert.ok(ratio>=4.5,`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}`);pairCount++;
   }
-  for(const [fg,bg] of [['on-strong','strong'],['inverse-muted','strong'],['on-accent','accent'],['on-accent','accent-hover'],['accent-ink','tint'],['info','info-soft'],['on-focus','focus'],['success','success-soft'],['warning','warning-soft'],['danger','danger-soft'],['on-danger','danger']]) {
+  for(const [fg,bg] of [['on-strong','strong'],['inverse-muted','strong'],['on-accent','accent'],['on-accent','accent-hover'],['on-action','action'],['on-action','action-hover'],['on-brand-soft','brand-soft'],['on-highlight-soft','highlight-soft'],['accent-ink','tint'],['info','info-soft'],['on-focus','focus'],['success','success-soft'],['warning','warning-soft'],['danger','danger-soft'],['on-danger','danger']]) {
     const ratio=contrast(colors[fg],colors[bg],colors.canvas);
     assert.ok(ratio>=4.5,`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}`);pairCount++;
   }
@@ -43,11 +51,22 @@ for(const [mode,colors] of Object.entries(tokens.themes)) {
   for(const [name,value] of Object.entries(colors)) assert.ok(css.includes(`--${name}:${value};`),`Missing ${mode} token: ${name}`);
 }
 async function files(directory){const result=[];for(const entry of await readdir(directory,{withFileTypes:true})){const p=path.join(directory,entry.name);if(entry.isDirectory())result.push(...await files(p));else result.push(p);}return result;}
+for (const [sourceDir, outputDir] of [['site',''], ['examples','examples'], ['skills/team-web-design/assets','system']]) {
+  const base = path.join(root, sourceDir);
+  for (const source of await files(base)) {
+    const relative = path.relative(base, source);
+    if (sourceDir === 'site' && relative === 'index.html') continue;
+    const output = path.join(root, 'dist', outputDir, relative);
+    assert.deepEqual(await readFile(output), await readFile(source), `Stale generated file: ${output}`);
+  }
+}
+const design = spawnSync('python3', [path.join(root, 'scripts/check_design.py'), root], {encoding:'utf8'});
+assert.equal(design.status, 0, design.stderr || design.stdout);
 const cssFiles=(await files(path.join(root,'dist'))).filter(p=>p.endsWith('.css'));
 const allCSS=(await Promise.all(cssFiles.map(p=>readFile(p,'utf8')))).join('\n');
 const defined=new Set([...allCSS.matchAll(/(--[a-z0-9-]+)\s*:/g)].map(m=>m[1]));
 for(const match of allCSS.matchAll(/var\((--[a-z0-9-]+)/g)) assert.ok(defined.has(match[1]),`Undefined CSS variable ${match[1]}`);
 for(const file of (await files(path.join(root,'dist'))).filter(p=>p.endsWith('.js'))){const check=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});assert.equal(check.status,0,check.stderr);}
-const py=spawnSync('python3',[path.join(root,'scripts/check_html.py'),root,tokens.version],{encoding:'utf8'});
+const py=spawnSync('python3',[path.join(root,'scripts/check_html.py'),root],{encoding:'utf8'});
 assert.equal(py.status,0,py.stderr||py.stdout);
-console.log(`PASS · ${pairCount} text contrast pairs · version consistency · CSS variables · JavaScript syntax\n${py.stdout.trim()}`);
+console.log(`PASS · ${pairCount} text contrast pairs · version consistency · CSS variables · JavaScript syntax\nPASS · default Skill entry · canonical component previews · generated asset freshness\n${design.stdout.trim()}\n${py.stdout.trim()}`);

@@ -1,0 +1,27 @@
+# Nginx site configuration for: webui
+# Server: aha.devcloud.woa.com
+# URL: https://aha.devcloud.woa.com/webui
+#
+# ── Usage ──
+# This file contains ONLY location blocks (no server {} wrapper).
+# It MUST be placed at: /etc/nginx/sites-available/webui.conf
+# Then symlinked:       ln -sf /etc/nginx/sites-available/webui.conf /etc/nginx/sites-enabled/webui.conf
+#
+# The deploy skill ensures sites-enabled/ exists and is included in the server {} block.
+# See references/first-deploy.md Step 6 for the full setup flow.
+#
+# After adding, test and reload:
+#   nginx -t && nginx -s reload
+
+# Static build: normalize the URL so relative links stay under /webui/.
+location = /webui {
+    return 308 /webui/$is_args$args;
+}
+
+location ^~ /webui/ {
+    alias /data/workspace/webui/;
+    index index.html;
+    autoindex off;
+    add_header Cache-Control "no-cache";
+    add_header X-Content-Type-Options "nosniff";
+}

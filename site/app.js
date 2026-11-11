@@ -24,7 +24,7 @@ let paletteMode = 'spectrum';
 document.querySelectorAll('[data-palette-mode]').forEach(button => button.addEventListener('click', () => { paletteMode = button.dataset.paletteMode; document.querySelectorAll('[data-palette-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); renderPalette(); }));
 function renderPalette() {
   const style = getComputedStyle(document.documentElement);
-  const colors = paletteMode === 'spectrum' ? [['color-cyan-200','浅青 200'],['color-cyan-300','浅青 300'],['color-cyan-500','浅青 500 · 品牌色'],['color-cyan-700','浅青 700'],['color-cyan-800','浅青 800'],['color-cyan-900','浅青 900'],['color-grey-50','灰 50'],['color-grey-200','灰 200'],['color-grey-400','灰 400'],['color-grey-600','灰 600'],['color-grey-800','灰 800'],['color-grey-900','灰 900']] : [['canvas','画布'],['surface','内容面'],['surface-soft','弱色面'],['ink','正文'],['muted','次要文字'],['line','分隔线'],['tint','中性强调面'],['accent','品牌强调'],['strong','反色强调'],['info-soft','信息背景'],['success-soft','成功背景'],['warning-soft','警告背景'],['danger-soft','错误背景']];
+  const colors = paletteMode === 'spectrum' ? [['color-cyan-200','浅青 200'],['color-cyan-300','浅青 300'],['color-cyan-500','浅青 500 · 品牌色'],['color-cyan-700','浅青 700'],['color-cyan-800','浅青 800'],['color-cyan-900','浅青 900'],['color-sky-300','亮蓝 300 · 深色阶'],['color-sky-500','亮蓝 500 · 主操作'],['color-sky-700','亮蓝 700 · 悬停'],['color-sky-900','亮蓝 900'],['color-lilac-300','浅紫 300 · 深色阶'],['color-lilac-500','浅紫 500'],['color-lilac-700','浅紫 700'],['color-lilac-900','浅紫 900 · 延展色'],['color-grey-50','灰 50'],['color-grey-200','灰 200'],['color-grey-400','灰 400'],['color-grey-600','灰 600'],['color-grey-800','灰 800'],['color-grey-900','灰 900']] : [['canvas','画布'],['surface','内容面'],['surface-soft','弱色面'],['ink','正文'],['muted','次要文字'],['tint','中性强调面'],['accent','浅青品牌'],['action','亮蓝主操作'],['action-hover','主操作悬停'],['brand-soft','品牌背景'],['highlight-soft','延展背景'],['on-highlight-soft','延展文字'],['strong','反色强调'],['info-soft','信息背景'],['success-soft','成功背景'],['warning-soft','警告背景'],['danger-soft','错误背景']];
   document.getElementById('palette-grid').replaceChildren(...colors.map(([token, label]) => {
     const button = document.createElement('button');
     button.className = 'palette-card'; button.type = 'button';
@@ -76,29 +76,13 @@ document.querySelectorAll('[role="tablist"]').forEach(list => {
   });
 });
 
-const snippets = {
-  'button-panel': '<div class="cluster">\n  <button class="btn" type="submit">保存修改</button>\n  <button class="btn secondary" type="button">取消</button>\n</div>',
-  'form-panel': '<div class="field">\n  <label for="project-name">项目名称</label>\n  <input class="input" id="project-name" name="name" required aria-describedby="project-hint">\n  <span id="project-hint" class="muted small">使用便于团队识别的名称。</span>\n</div>',
-  'table-panel': '<div class="table-wrap">\n<table>\n  <caption class="sr-only">项目列表</caption>\n  <thead><tr><th scope="col">名称</th><th scope="col">状态</th></tr></thead>\n  <tbody><tr><td>示例项目</td><td><span class="badge success">已完成</span></td></tr></tbody>\n</table>\n</div>'
-};
+// Capture canonical markup before users change validation or dialog state.
+const snippets = Object.fromEntries([...document.querySelectorAll('.component-panel')].map(panel => [panel.id, panel.innerHTML.trim()]));
 document.getElementById('copy-component').addEventListener('click', () => {
   const selected = document.querySelector('[data-tab-group="components"][aria-selected="true"]');
-  copy('<!-- 需要加载小组规范的 tokens.css 与 web.css -->\n'+snippets[selected.getAttribute('aria-controls')]);
+  copy('<!-- 加载 tokens.css、web.css 与 web.js；重复使用时同步修改 ID 及其引用。 -->\n'+snippets[selected.getAttribute('aria-controls')]);
 });
-document.getElementById('copy-prompt').addEventListener('click', () => copy(document.getElementById('install-prompt').textContent));
-document.querySelectorAll('[data-notice]').forEach(button => button.addEventListener('click',()=>toast(button.dataset.notice)));
-const form = document.getElementById('sample-form');
-const input = document.getElementById('sample-name');
-const error = document.getElementById('name-error');
-const result = document.getElementById('form-result');
-const clearFeedback = () => { error.hidden = true; input.removeAttribute('aria-invalid'); result.textContent = ''; };
-input.addEventListener('input',clearFeedback);
-form.addEventListener('reset',clearFeedback);
-form.addEventListener('submit', event => {
-  event.preventDefault(); clearFeedback();
-  if (!input.value.trim()) { error.hidden = false; input.setAttribute('aria-invalid','true'); input.focus(); }
-  else result.textContent = '输入有效。此演示不会保存数据。';
-});
+document.querySelectorAll('[data-copy-source]').forEach(button => button.addEventListener('click', () => copy(document.getElementById(button.dataset.copySource).textContent.trim())));
 const sections = [...document.querySelectorAll('.docs-content>section[id]')];
 const sectionLinks = [...document.querySelectorAll('.section-nav a')];
 let scrollFrame = 0;

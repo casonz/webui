@@ -39,3 +39,24 @@
     dialog.addEventListener('close', () => openers.get(dialog)?.focus());
   });
 })();
+
+/* Self-contained demo behavior shared by previews and copied examples. */
+(() => {
+  document.querySelectorAll('[data-demo-form]').forEach(form => {
+    const input = form.querySelector('input[required]');
+    const error = form.querySelector('.field-error');
+    const result = form.querySelector('[role="status"]');
+    const clear = () => { error.hidden = true; input.removeAttribute('aria-invalid'); result.textContent = ''; };
+    input.addEventListener('input', clear);
+    form.addEventListener('reset', clear);
+    form.addEventListener('submit', event => {
+      event.preventDefault(); clear();
+      if (!input.value.trim()) { error.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); }
+      else result.textContent = '输入有效。此演示不会保存数据。';
+    });
+  });
+  document.querySelectorAll('[data-demo-notice]').forEach(button => button.addEventListener('click', () => {
+    const status = document.querySelector('[data-demo-action-status]');
+    if (status) { status.textContent = button.dataset.demoNotice; status.hidden = false; }
+  }));
+})();

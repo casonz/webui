@@ -8,6 +8,6 @@
 
 图标按用户要求恢复为 [Phosphor](https://phosphoricons.com/) Regular。本地资源来自官方 `@phosphor-icons/core@2.1.1` 的 Regular SVG 子集，保留原始路径与 MIT 许可证；页面仅添加尺寸与无障碍属性。React 按需使用官方 `@phosphor-icons/react`。
 
-React 继续复用目标项目已有的 shadcn/ui，以本地语义变量适配，不新增运行时依赖。规范站、三个示例、React 适配与下载包共用同一份 Token。
+React 继续复用目标项目已有的 shadcn/ui，以本地语义变量适配，不新增运行时依赖。规范站、三个示例、React 适配共用同一份 Token。
 
 旧版 doc-to-html.zip / Zirui HTML 仅是 0.1.0 的历史来源，不再定义当前配色、间距、圆角或图标规则。本仓库自身尚未选定开源许可证。

@@ -1,13 +1,11 @@
 """Check resource resolution and semantic references in actual distributable HTML."""
 import re
 import sys
-import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 root = Path(sys.argv[1]).resolve()
-version = sys.argv[2]
 dist = root / 'dist'
 
 class Page(HTMLParser):
@@ -62,30 +60,4 @@ for doc in skill.rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
         if not urlsplit(link).scheme:
             assert (doc.parent / link).exists(), f'{doc}: missing {link}'
-with zipfile.ZipFile(dist / 'downloads' / f'team-web-design-skill-{version}.zip') as archive:
-    names = archive.namelist()
-    assert 'team-web-design/SKILL.md' in names
-    assert 'team-web-design/assets/tokens.css' in names
-    for source in skill.rglob('*'):
-        if source.is_file():
-            name = 'team-web-design/' + source.relative_to(skill).as_posix()
-            assert archive.read(name) == source.read_bytes(), f'Stale skill archive: {name}'
-with zipfile.ZipFile(dist / 'downloads' / f'team-web-html-{version}.zip') as archive:
-    archive_pages = {Path(name): Page(archive.read(name).decode()) for name in archive.namelist() if name.endswith('.html') and not name.endswith('components.html')}
-    for file, page in archive_pages.items():
-        for link in page.links:
-            url = urlsplit(link)
-            if url.scheme or url.netloc:
-                continue
-            import posixpath
-            target = Path(posixpath.normpath(str(file.parent / url.path))) if url.path else file
-            assert str(target) in archive.namelist(), f'Offline missing link: {link}'
-            if url.fragment and target in archive_pages:
-                assert url.fragment in archive_pages[target].ids, f'Offline missing anchor: {link}'
-    for name in ('report', 'hub', 'tool'):
-        text = archive.read(f'team-web-html/examples/{name}.html').decode()
-        assert not re.search(r'<link[^>]+rel="stylesheet"', text), f'{name}: external stylesheet'
-        assert not re.search(r'<script[^>]+src=', text), f'{name}: external script'
-        assert '--canvas:' in text, f'{name}: missing tokens'
-        assert Page(text).headings == 1
-print(f'PASS · {len(pages)} HTML pages · local links / labels / tabs · self-contained Skill ZIP · 3 inlined offline examples')
+print(f'PASS · {len(pages)} HTML pages · local links / labels / tabs · Skill local references')

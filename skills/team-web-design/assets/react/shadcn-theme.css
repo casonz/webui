@@ -3,7 +3,7 @@
   --background:var(--canvas);--foreground:var(--ink);
   --card:var(--surface);--card-foreground:var(--ink);
   --popover:var(--surface);--popover-foreground:var(--ink);
-  --primary:var(--theme-accent);--primary-foreground:var(--on-accent);
+  --primary:var(--action);--primary-foreground:var(--on-action);
   --secondary:var(--strong);--secondary-foreground:var(--on-strong);
   --muted:var(--surface-soft);--muted-foreground:var(--text-secondary);
   --accent:var(--theme-tint);--accent-foreground:var(--ink);

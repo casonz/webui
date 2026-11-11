@@ -116,4 +116,4 @@ if __name__ == '__main__':
     failures = check_project(Path(sys.argv[1]).resolve())
     if failures:
         raise SystemExit('\n'.join(failures))
-    print('PASS · semantic colors · greyscale surfaces · no borders · cyan/white gradients')
+    print('PASS · semantic colors · greyscale surfaces · no borders · blue/white gradients')

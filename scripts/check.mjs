@@ -36,14 +36,19 @@ function contrast(a,b,canvasColor=tokens.colors.canvas){
   return (Math.max(aa,bb)+.05)/(Math.min(aa,bb)+.05);
 }
 let pairCount=0;
+const contrastFailures=[];
 for(const [mode,colors] of Object.entries(tokens.themes)) {
   for(const bg of ['canvas','surface','surface-soft','tint']) for(const fg of ['ink','muted','faint']){
     const ratio=contrast(colors[fg],colors[bg],colors.canvas);
-    assert.ok(ratio>=4.5,`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}`);pairCount++;
+    if(ratio<4.5) contrastFailures.push(`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}:1 < 4.5:1`);pairCount++;
   }
-  for(const [fg,bg] of [['on-strong','strong'],['inverse-muted','strong'],['on-accent','accent'],['on-accent','accent-hover'],['on-action','action'],['on-action','action-hover'],['on-brand-soft','brand-soft'],['on-highlight-soft','highlight-soft'],['accent-ink','tint'],['info','info-soft'],['on-focus','focus'],['success','success-soft'],['warning','warning-soft'],['danger','danger-soft'],['on-danger','danger']]) {
+  for(const [fg,bg] of [['on-strong','strong'],['inverse-muted','strong'],['on-accent','accent'],['on-accent','accent-hover'],['on-action','action'],['on-action','action-hover'],['on-action','action-pressed'],['disabled-ink','disabled-bg'],['on-brand-soft','brand-soft'],['on-highlight-soft','highlight-soft'],['accent-ink','tint'],['info','info-soft'],['on-focus','focus'],['success','success-soft'],['warning','warning-soft'],['danger','danger-soft'],['on-danger','danger']]) {
     const ratio=contrast(colors[fg],colors[bg],colors.canvas);
-    assert.ok(ratio>=4.5,`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}`);pairCount++;
+    if(ratio<4.5) contrastFailures.push(`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}:1 < 4.5:1`);pairCount++;
+  }
+  for(const bg of ['canvas','surface','surface-soft']) for(const fg of ['link','link-hover']) {
+    const ratio=contrast(colors[fg],colors[bg],colors.canvas);
+    if(ratio<4.5) contrastFailures.push(`${mode}: ${fg}/${bg}: ${ratio.toFixed(2)}:1 < 4.5:1`);pairCount++;
   }
   for(const bg of ['canvas','surface','surface-soft']) {
     assert.ok(contrast(colors.focus,colors[bg],colors.canvas)>=3,`${mode}: focus/${bg}`);
@@ -69,4 +74,6 @@ for(const match of allCSS.matchAll(/var\((--[a-z0-9-]+)/g)) assert.ok(defined.ha
 for(const file of (await files(path.join(root,'dist'))).filter(p=>p.endsWith('.js'))){const check=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});assert.equal(check.status,0,check.stderr);}
 const py=spawnSync('python3',[path.join(root,'scripts/check_html.py'),root],{encoding:'utf8'});
 assert.equal(py.status,0,py.stderr||py.stdout);
-console.log(`PASS · ${pairCount} text contrast pairs · version consistency · CSS variables · JavaScript syntax\nPASS · default Skill entry · canonical component previews · generated asset freshness\n${design.stdout.trim()}\n${py.stdout.trim()}`);
+console.log(`CHECKED · ${pairCount} text contrast pairs (${contrastFailures.length} below AA) · version consistency · CSS variables · JavaScript syntax\nPASS · default Skill entry · canonical component previews · generated asset freshness\n${design.stdout.trim()}\n${py.stdout.trim()}`);
+
+assert.equal(contrastFailures.length,0,`Text contrast audit failed:\n${contrastFailures.join("\n")}`);

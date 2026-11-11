@@ -20,24 +20,48 @@ const copy = async value => {
   }
 };
 
-let paletteMode = 'spectrum';
-document.querySelectorAll('[data-palette-mode]').forEach(button => button.addEventListener('click', () => { paletteMode = button.dataset.paletteMode; document.querySelectorAll('[data-palette-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); renderPalette(); }));
+// Each preview uses an explicit foreground/background pair, including in dark mode.
+const colorGroups = [
+  ['中性色', [['canvas','ink','画布'],['surface','ink','内容面'],['surface-soft','ink','控件底色'],['surface','muted','次要文字'],['surface','faint','说明文字'],['strong','on-strong','反色强调'],['disabled-bg','disabled-ink','禁用']]],
+  ['主色与交互', [['action','on-action','品牌与主操作 · 100%'],['action-hover','on-action','悬停 · 85%'],['action-pressed','on-action','按下 · 70%'],['brand-soft','on-brand-soft','选中与浅底 · 12%'],['surface','link','链接'],['surface','link-hover','链接悬停'],['focus','on-focus','键盘焦点']]],
+  ['状态色', [['info-soft','info','信息'],['success-soft','success','成功'],['warning-soft','warning','警告'],['danger-soft','danger','错误'],['danger','on-danger','危险操作']]],
+  ['延展色', [['highlight-soft','on-highlight-soft','浅紫 · 按需使用']]]
+];
+function colorContrast(background, foreground, canvas) {
+  const parse = color => color.startsWith('#')
+    ? [...color.slice(1).match(/../g).map(v => parseInt(v,16)), 1]
+    : color.match(/[\d.]+/g).map(Number);
+  const composite = (fg,bg) => fg.slice(0,3).map((v,i) => v * fg[3] + bg[i] * (1-fg[3]));
+  const luminance = rgb => {
+    const channels = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+  };
+  const bg = composite(parse(background), parse(canvas));
+  const values = [luminance(bg), luminance(composite(parse(foreground),bg))].sort((x,y) => x-y);
+  return (values[1] + .05) / (values[0] + .05);
+}
 function renderPalette() {
   const style = getComputedStyle(document.documentElement);
-  const colors = paletteMode === 'spectrum' ? [['color-cyan-200','浅青 200'],['color-cyan-300','浅青 300'],['color-cyan-500','浅青 500 · 品牌色'],['color-cyan-700','浅青 700'],['color-cyan-800','浅青 800'],['color-cyan-900','浅青 900'],['color-sky-300','亮蓝 300 · 深色阶'],['color-sky-500','亮蓝 500 · 主操作'],['color-sky-700','亮蓝 700 · 悬停'],['color-sky-900','亮蓝 900'],['color-lilac-300','浅紫 300 · 深色阶'],['color-lilac-500','浅紫 500'],['color-lilac-700','浅紫 700'],['color-lilac-900','浅紫 900 · 延展色'],['color-grey-50','灰 50'],['color-grey-200','灰 200'],['color-grey-400','灰 400'],['color-grey-600','灰 600'],['color-grey-800','灰 800'],['color-grey-900','灰 900']] : [['canvas','画布'],['surface','内容面'],['surface-soft','弱色面'],['ink','正文'],['muted','次要文字'],['tint','中性强调面'],['accent','浅青品牌'],['action','亮蓝主操作'],['action-hover','主操作悬停'],['brand-soft','品牌背景'],['highlight-soft','延展背景'],['on-highlight-soft','延展文字'],['strong','反色强调'],['info-soft','信息背景'],['success-soft','成功背景'],['warning-soft','警告背景'],['danger-soft','错误背景']];
-  document.getElementById('palette-grid').replaceChildren(...colors.map(([token, label]) => {
-    const button = document.createElement('button');
-    button.className = 'palette-card'; button.type = 'button';
-    const color = style.getPropertyValue(`--${token}`).trim();
-    button.setAttribute('aria-label', `复制 ${label} 变量 --${token}`);
-    const swatch = document.createElement('span'); swatch.className = 'palette-color'; swatch.style.background = `var(--${token})`;
-    const meta = document.createElement('span'); meta.className = 'palette-meta';
-    const name = document.createElement('span'); name.textContent = label;
-    const code = document.createElement('code'); code.textContent = color.toUpperCase();
-    const variable = document.createElement('span'); variable.className = 'palette-token'; variable.textContent = `--${token}`;
-    meta.append(name,code); button.append(swatch,meta,variable);
-    button.addEventListener('click', () => copy(`var(--${token})`));
-    return button;
+  const value = token => style.getPropertyValue(`--${token}`).trim();
+  document.getElementById('palette-grid').replaceChildren(...colorGroups.map(([title, pairs]) => {
+    const section = document.createElement('section'); section.className = 'palette-group';
+    const heading = document.createElement('h3'); heading.textContent = title;
+    const grid = document.createElement('div'); grid.className = 'palette-grid';
+    grid.append(...pairs.map(([background, foreground, label]) => {
+      const button = document.createElement('button'); button.className = 'palette-card'; button.type = 'button';
+      button.setAttribute('aria-label', `复制 ${label} 背景与文字配色`);
+      const swatch = document.createElement('span'); swatch.className = 'palette-color';
+      swatch.style.background = `var(--${background})`; swatch.style.color = `var(--${foreground})`;
+      swatch.textContent = label;
+      const meta = document.createElement('span'); meta.className = 'palette-meta';
+      const code = document.createElement('code'); code.textContent = `${value(background).toUpperCase()} / ${value(foreground).toUpperCase()}`;
+      const ratio = document.createElement('span'); ratio.textContent = `文字对比度 ${colorContrast(value(background),value(foreground),value('canvas')).toFixed(2)}:1`;
+      const variable = document.createElement('span'); variable.className = 'palette-token'; variable.textContent = `--${background} / --${foreground}`;
+      meta.append(code,ratio); button.append(swatch,meta,variable);
+      button.addEventListener('click', () => copy(`background: var(--${background});\ncolor: var(--${foreground});`));
+      return button;
+    }));
+    section.append(heading,grid); return section;
   }));
 }
 document.addEventListener('team-theme-change', renderPalette);

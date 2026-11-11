@@ -19,19 +19,14 @@
     <a href="#foundations">颜色</a><a href="#gradients">渐变</a><a href="#typography">排版</a><a href="#spacing">间距与圆角</a><a href="#icons">图标</a><a href="#components">组件</a><a href="#examples">页面示例</a><a href="#use">使用方式</a>
   </nav></aside>
   <div class="docs-content">
-    <header class="docs-intro"><h1>网站设计规范</h1><p>使用浅青与亮蓝双主色、苹方与明暗两套主题。适用于独立 HTML 和 Web 项目。</p></header>
+    <header class="docs-intro"><h1>网站设计规范</h1><p>使用亮蓝主色、苹方与明暗两套主题。适用于独立 HTML 和 Web 项目。</p></header>
     <section id="foundations" class="section">
-      <div class="section-heading"><h2>颜色</h2><p>浅青建立品牌识别，亮蓝突出主操作，浅紫用于局部延展。黑白灰承载正文与表单，语义色随明暗模式切换。</p></div>
-      <div class="brand-composition">
-        <div class="brand-soft"><h3>浅青 · 品牌底色</h3><p>#B0ECF5 用于选中态与品牌标记，局部浅底使用更淡的 --brand-soft。</p><span class="brand-chip">品牌标记</span></div>
-        <div class="action-sample"><h3>亮蓝 · 操作重点</h3><p>#26D0FF 用于主按钮与关键操作，搭配深色文字。</p><a class="btn" href="#components">查看组件</a></div>
-        <div class="highlight-soft"><h3>浅紫 · 内容延展</h3><p>#F3EAFF 用于专题、引用与推荐内容，不表达业务状态。</p><span class="small">深色模式使用低明度紫色面</span></div>
-      </div>
-      <div class="color-toolbar"><h3>品牌色、延展色与灰阶</h3><div class="segmented" role="group" aria-label="颜色展示"><button type="button" data-palette-mode="spectrum" aria-pressed="true">色阶</button><button type="button" data-palette-mode="semantic" aria-pressed="false">语义色</button></div></div>
-      <div class="palette-grid" id="palette-grid"></div>
-      <div class="foundation-note"><span>点击色块复制 CSS 变量</span><a href="./system/tokens.json" download>下载 Tokens <svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg></a></div>
+      <div class="section-heading"><h2>颜色</h2><p>按用途选择成对的背景与文字颜色。品牌与主操作统一使用 #26D0FF 和白字，仅通过品牌蓝透明度区分交互与浅底。</p></div>
+      <div id="palette-grid"></div>
+      <p class="color-guidance">点击配色复制背景与文字声明。透明色的对比度按当前画布叠加计算；品牌蓝白字组合为指定视觉方案，低于普通文字 4.5:1 的标准。</p>
+      <div class="foundation-note"><span>每组展示实际背景、文字与对比度</span><a href="./system/tokens.json" download>下载 Tokens <svg class="icon-svg" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg></a></div>
     </section>
-    <section id="gradients" class="section"><div class="section-heading"><h2>渐变</h2><p>仅使用 #b0ecf5 与白色渐变，用于展示色面。表单、列表与正文保持纯色。</p></div><div class="gradient-grid"><div class="gradient-sample flow">白色到浅青</div><div class="gradient-sample halo">浅青径向</div><div class="gradient-sample mist">浅青到白色</div></div></section>
+    <section id="gradients" class="section"><div class="section-heading"><h2>渐变</h2><p>仅使用 #26d0ff 与白色渐变，用于展示色面。表单、列表与正文保持纯色。</p></div><div class="gradient-grid"><div class="gradient-sample flow">白色到亮蓝</div><div class="gradient-sample halo">亮蓝径向</div><div class="gradient-sample mist">亮蓝到白色</div></div></section>
     <section id="typography" class="section">
       <div class="section-heading"><h2>排版</h2><p>中文与英文统一以苹方 PingFang SC 为主；代码使用系统等宽字体。中文行高独立适配阅读。</p></div>
       <div class="font-specimen"><h3>苹方 PingFang SC</h3><p>清晰的内容，自然的秩序。<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p><p class="muted">优先使用本机字体，无需下载字体文件。</p></div><div class="type-demo">

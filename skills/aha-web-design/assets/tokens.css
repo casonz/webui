@@ -91,6 +91,10 @@
   --link-hover:#080808;
   --disabled-bg:#f0f0f0;
   --disabled-ink:#606060;
+  --chart-1:#26d0ff;
+  --chart-2:#080808;
+  --chart-3:#8c8c8c;
+  --chart-4:#cfcfcf;
   --text-secondary:#525252;
   --theme-tint:#ededed;
   --theme-accent:#26d0ff;
@@ -137,6 +141,10 @@
   --link-hover:#f0f0f0;
   --disabled-bg:#3d3d3d;
   --disabled-ink:#adadad;
+  --chart-1:#26d0ff;
+  --chart-2:#f0f0f0;
+  --chart-3:#bababa;
+  --chart-4:#525252;
   --text-secondary:#bababa;
   --theme-tint:#303030;
   --theme-accent:#26d0ff;
@@ -183,6 +191,10 @@
   --link-hover:#f0f0f0;
   --disabled-bg:#3d3d3d;
   --disabled-ink:#adadad;
+  --chart-1:#26d0ff;
+  --chart-2:#f0f0f0;
+  --chart-3:#bababa;
+  --chart-4:#525252;
   --text-secondary:#bababa;
   --theme-tint:#303030;
   --theme-accent:#26d0ff;
@@ -228,6 +240,10 @@
   --link-hover:#080808;
   --disabled-bg:#f0f0f0;
   --disabled-ink:#606060;
+  --chart-1:#26d0ff;
+  --chart-2:#080808;
+  --chart-3:#8c8c8c;
+  --chart-4:#cfcfcf;
   --text-secondary:#525252;
   --theme-tint:#ededed;
   --theme-accent:#26d0ff;

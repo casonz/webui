@@ -76,7 +76,7 @@ for (const key of [5,10,15,20,25,40,60,80]) {
   row.append(label,bar); document.getElementById('spacing-scale').append(row);
 }
 
-const captions = {'button-panel':'主按钮、次按钮、轻量按钮与禁用状态。','form-panel':'标签、输入、校验与重置。','table-panel':'名称、分类与状态。'};
+const captions = {'button-panel':'按钮状态与外观切换。','form-panel':'输入、下拉选择、校验与重置。','table-panel':'名称、分类与状态。'};
 const selectTab = tab => {
   const group = document.querySelectorAll(`[data-tab-group="${tab.dataset.tabGroup}"]`);
   group.forEach(item => {

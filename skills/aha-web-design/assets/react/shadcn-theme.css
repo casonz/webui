@@ -21,4 +21,4 @@
 [data-theme] :focus-visible{outline:none;box-shadow:none!important}
 [data-theme] :focus-visible:not(:where(input,select,textarea,[contenteditable])),[data-theme] input:is([type="button"],[type="submit"],[type="reset"],[type="checkbox"],[type="radio"],[type="range"]):focus-visible{background:var(--focus)!important;color:var(--on-focus)!important}
 [data-theme] .field > label{width:fit-content;padding:2px 8px;border-radius:var(--radius-control)}
-[data-theme] .field:has(> :is(input,select,textarea,[contenteditable]):focus) > label{background:var(--focus);color:var(--on-focus)}
+[data-theme] .field:has(> :is(input,select,textarea,[contenteditable]):focus,> .select-wrap > select:focus) > label{background:var(--focus);color:var(--on-focus)}

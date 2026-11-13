@@ -30,13 +30,3 @@ html{scroll-padding-top:120px;scroll-behavior:auto}
 .color-guidance{font-size:var(--text-small);color:var(--muted);margin-top:var(--space-40)}
 
 .palette-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}.palette-color{flex-shrink:0}
-
-/* A single switch keeps both appearance states visible in the header. */
-.appearance-toggle{display:grid;place-items:center;flex-shrink:0;width:var(--space-60);height:44px;padding:0;border:0;background:transparent;border-radius:var(--radius-control);color:var(--muted)}
-.appearance-track{position:relative;display:flex;align-items:center;gap:var(--space-10);padding:var(--space-5);border-radius:var(--radius-control);background:var(--surface-soft)}
-.appearance-track::before{content:"";position:absolute;left:var(--space-5);top:var(--space-5);width:var(--space-20);height:var(--space-20);border-radius:var(--radius-xs);background:var(--strong)}
-.appearance-toggle[aria-checked=true] .appearance-track::before{left:calc(var(--space-5) + var(--space-20) + var(--space-10))}
-.appearance-toggle .icon-svg{position:relative;width:var(--space-20);height:var(--space-20)}
-.appearance-toggle[aria-checked=false] .appearance-light,.appearance-toggle[aria-checked=true] .appearance-dark{color:var(--on-strong)}
-.appearance-toggle:hover .appearance-track{background:var(--surface)}
-.appearance-toggle:focus-visible .appearance-track{background:var(--focus);color:var(--on-focus)}

@@ -6,9 +6,9 @@
 
 给能访问内网的 AI 一句需求即可：
 
-> 做一个留言板，设计参考 https://aha.devcloud.woa.com/webui/
+> 做一个留言板，设计参考 https://some.woa.com/webui/
 
-网站提供 [AI 使用说明](https://aha.devcloud.woa.com/webui/ai-guide.md) 和完整规范、组件与资产。默认仅用于本次任务，不安装 Skill，也不修改目标项目的 AGENTS.md。AI 无法访问或读取不完整时应明确说明。
+网站提供 [AI 使用说明](https://some.woa.com/webui/ai-guide.md) 和完整规范、组件与资产。默认仅用于本次任务，不安装 Skill，也不修改目标项目的 AGENTS.md。AI 无法访问或读取不完整时应明确说明。
 
 ## 长期使用
 

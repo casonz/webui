@@ -14,7 +14,7 @@
 
 需要经常使用时，复制下面的话给 WorkBuddy、CodeBuddy 等 AI 工具，按用户级安装一次，供不同项目复用：
 
-> 从 https://git.woa.com/casonzhang/webui.git 获取Aha-web-design Skill（skills/aha-web-design/），按当前工具支持的方式安装为用户级 Skill，供不同项目复用，无需逐项目安装。先确认当前工具的技能目录或导入方式，完整保留 SKILL.md、references/ 和 assets/；已有副本先比较差异，保留配置与定制，不直接覆盖。记录版本与完整来源提交 SHA，验证工具能够发现该 Skill，并告知安装位置和调用方式。后续相关界面任务优先使用它，遵循用户明确要求与项目约束。不修改当前项目的 AGENTS.md，不自动追随远程更新。若只能手动导入，请生成完整技能包并说明导入步骤；无法访问、安装或验证时如实说明。
+> 从 https://git.woa.com/llcp-design/webui.git 获取Aha-web-design Skill（skills/aha-web-design/），按当前工具支持的方式安装为用户级 Skill，供不同项目复用，无需逐项目安装。先确认当前工具的技能目录或导入方式，完整保留 SKILL.md、references/ 和 assets/；已有副本先比较差异，保留配置与定制，不直接覆盖。记录版本与完整来源提交 SHA，验证工具能够发现该 Skill，并告知安装位置和调用方式。后续相关界面任务优先使用它，遵循用户明确要求与项目约束。不修改当前项目的 AGENTS.md，不自动追随远程更新。若只能手动导入，请生成完整技能包并说明导入步骤；无法访问、安装或验证时如实说明。
 
 安装后使用本地副本，无需每次提供网址，不自动追随线上更新。“一次”指当前工具与安装环境；换工具或设备时需确认是否已安装。Skill 的自动调用取决于工具和任务，必要时直接说“用Aha-web-design”。
 

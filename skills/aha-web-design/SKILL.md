@@ -7,7 +7,7 @@ description: 按统一的亮蓝主色、苹方与明暗主题风格，创建或�
 
 版本 **0.2.0 / pilot**。所有路径相对本 Skill 文件夹；资源随 Skill 一起分发。已安装的本地副本决定版本，不自动拉取远程资产。
 
-来源仓库：[casonzhang/webui](https://git.woa.com/casonzhang/webui)，Git 地址 `https://git.woa.com/casonzhang/webui.git`，仓库目录 `skills/aha-web-design/`。安装或升级时获取完整目录并记录来源提交 SHA；升级前比较差异，保留已有定制。日常使用读取本地副本，无需联网。
+来源仓库：[llcp-design/webui](https://git.woa.com/llcp-design/webui)，Git 地址 `https://git.woa.com/llcp-design/webui.git`，仓库目录 `skills/aha-web-design/`。安装或升级时获取完整目录并记录来源提交 SHA；升级前比较差异，保留已有定制。日常使用读取本地副本，无需联网。
 
 先读 [视觉规范](references/design.md)，再根据任务读 [页面模式](references/patterns.md)。保留真实内容和已有项目架构；局部修改只调整受影响的区域。
 

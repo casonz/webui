@@ -35,7 +35,7 @@ npm run dev
 
 ```sh
 skill_source=$(mktemp -d)
-git clone --depth 1 --branch main https://git.woa.com/casonzhang/webui.git "$skill_source/webui" &&
+git clone --depth 1 --branch main https://git.woa.com/llcp-design/webui.git "$skill_source/webui" &&
   test ! -e .agents/skills/aha-web-design &&
   mkdir -p .agents/skills &&
   cp -R "$skill_source/webui/skills/aha-web-design" .agents/skills/aha-web-design &&
@@ -48,7 +48,7 @@ git clone --depth 1 --branch main https://git.woa.com/casonzhang/webui.git "$ski
 
 ```md
 网站界面使用 .agents/skills/aha-web-design/SKILL.md 中的Aha-web-design 规范。
-规范版本固定为 0.2.0；来源 https://git.woa.com/casonzhang/webui.git 。
+规范版本固定为 0.2.0；来源 https://git.woa.com/llcp-design/webui.git 。
 来源提交：<填写安装时记录的完整 SHA>。以项目中的副本为准，升级时审查差异。
 ```
 
@@ -81,4 +81,4 @@ React 示例依赖目标项目已配置好的 React、shadcn/ui 及 `@/component
 
 修改 Token JSON 后运行 build 和 check。复查站点与三个示例，再同步 package.json、lock 文件和 Skill 中的版本。用户级与项目级安装都使用完整本地副本，不静默追随主分支。升级时在来源仓库比较已记录 SHA 与目标提交的差异，合并已有定制后更新完整 Skill 目录，并同步安装记录；项目级安装同时更新对应项目指令文件中的版本和来源提交。
 
-Git 仓库：https://git.woa.com/casonzhang/webui.git 。当前未部署，构建生成物保存在本地。
+Git 仓库：https://git.woa.com/llcp-design/webui.git 。网站：https://aha.devcloud.woa.com/webui/ 。构建生成物保存在 `dist/`，通过 `deploy.sh` 发布。

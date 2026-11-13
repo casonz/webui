@@ -11,6 +11,8 @@ description: 按统一的亮蓝主色、苹方与明暗主题风格，创建或�
 
 先读 [视觉规范](references/design.md)，再根据任务读 [页面模式](references/patterns.md)。保留真实内容和已有项目架构；局部修改只调整受影响的区域。
 
+已有组件未覆盖需求时，按视觉规范的“新增组件如何延续规范”推导结构、样式与状态；以现有资产组合为起点，不因缺少模板另创一套风格。
+
 ## 按输出选择资产
 
 - **独立 HTML**：读取 `assets/tokens.css` 和 `assets/web.css`，按需要复制 `assets/components.html` 中的片段。交付单文件时将 CSS 内联；需要对话框时内联 `assets/web.js`。原生 HTML、系统字体、无运行时外网请求是默认方式。

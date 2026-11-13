@@ -7,12 +7,21 @@
   function apply() {
     document.documentElement.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
     document.querySelectorAll('[data-appearance-value]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.appearanceValue === preference)));
+    document.querySelectorAll('[data-appearance-toggle]').forEach(button => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      button.setAttribute('aria-checked', String(dark));
+      button.title = dark ? '切换到浅色模式' : '切换到深色模式';
+    });
     document.dispatchEvent(new Event('aha-theme-change'));
   }
   document.addEventListener('click', event => {
-    const button = event.target.closest('[data-appearance-value]');
-    if (!button || !valid.includes(button.dataset.appearanceValue)) return;
-    preference = button.dataset.appearanceValue;
+    const button = event.target.closest('[data-appearance-value], [data-appearance-toggle]');
+    if (!button) return;
+    const next = button.hasAttribute('data-appearance-toggle')
+      ? (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
+      : button.dataset.appearanceValue;
+    if (!valid.includes(next)) return;
+    preference = next;
     try { localStorage.setItem('aha-web-appearance', preference); } catch {}
     apply();
   });

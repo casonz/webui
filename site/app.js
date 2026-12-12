@@ -1,25 +1,3 @@
-let toastTimer;
-const toast = message => {
-  const element = document.getElementById('toast');
-  clearTimeout(toastTimer);
-  element.textContent = message;
-  element.hidden = false;
-  toastTimer = setTimeout(() => { element.hidden = true; }, 2600);
-};
-const copy = async value => {
-  try {
-    await navigator.clipboard.writeText(value);
-    toast('已复制');
-  } catch {
-    const dialog = document.getElementById('copy-dialog');
-    const input = document.getElementById('copy-fallback');
-    input.value = value;
-    dialog.showModal();
-    input.focus();
-    input.select();
-  }
-};
-
 // Each preview uses an explicit foreground/background pair, including in dark mode.
 const colorGroups = [
   ['中性色', [['canvas','ink','画布'],['surface','ink','内容面'],['surface-soft','ink','控件底色'],['surface','muted','次要文字'],['surface','faint','说明文字'],['strong','on-strong','反色强调'],['disabled-bg','disabled-ink','禁用']]],
@@ -106,7 +84,6 @@ document.getElementById('copy-component').addEventListener('click', () => {
   const selected = document.querySelector('[data-tab-group="components"][aria-selected="true"]');
   copy('<!-- 加载 tokens.css、web.css 与 web.js；重复使用时同步修改 ID 及其引用。 -->\n'+snippets[selected.getAttribute('aria-controls')]);
 });
-document.querySelectorAll('[data-copy-source]').forEach(button => button.addEventListener('click', () => copy(document.getElementById(button.dataset.copySource).textContent.trim())));
 const sections = [...document.querySelectorAll('.docs-content>section[id]')];
 const sectionLinks = [...document.querySelectorAll('.section-nav a')];
 let scrollFrame = 0;

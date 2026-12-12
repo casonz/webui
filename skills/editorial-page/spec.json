@@ -1,0 +1,10 @@
+{
+  "name": "杂志式长页",
+  "version": "0.1.0",
+  "types": ["webpage"],
+  "sample": true,
+  "tags": ["编辑", "长文", "阅读", "黑白"],
+  "description": "用大标题、错位分栏和连续正文组织访谈、专题与长文。",
+  "cover": "cover.png",
+  "examples": [{"name":"城市观察","path":"examples/index.html"}]
+}

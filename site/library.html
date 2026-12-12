@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script>try{const p=localStorage.getItem('aha-web-appearance');document.documentElement.dataset.theme=['light','dark'].includes(p)?p:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch{}</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <title>{{title}}</title>
+  <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}system/tokens.css"><link rel="stylesheet" href="{{root}}system/web.css"><link rel="stylesheet" href="{{root}}site.css">
+  <script src="{{root}}system/web.js" defer></script><script src="{{root}}library.js" defer></script>
+  <link rel="stylesheet" href="{{root}}library.css">
+  {{extra}}
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header no-print"><div class="container header-inner">
+  <div class="brand-lockup"><a class="brand" href="{{root}}index.html"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>设计规范库</a></div>
+  <div class="header-meta"><button class="appearance-toggle" type="button" role="switch" aria-label="深色模式" aria-checked="false" data-appearance-toggle title="切换到深色模式"><span class="appearance-track"><svg class="icon-svg appearance-light" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="icon-svg appearance-dark" aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></span></button></div>
+</div></header>
+{{content}}
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog class="dialog" id="copy-dialog" aria-labelledby="copy-dialog-title"><div class="cluster between"><h2 id="copy-dialog-title">手动复制</h2><button class="btn ghost" type="button" data-dialog-close>关闭</button></div><p class="small muted">浏览器未允许剪贴板访问。选中下方内容复制。</p><div class="field"><label for="copy-fallback">待复制内容</label><textarea class="textarea" id="copy-fallback" rows="7" readonly></textarea></div></dialog>
+</body></html>

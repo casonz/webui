@@ -1,0 +1,16 @@
+{
+  "name": "Aha Web Design",
+  "version": "0.2.0",
+  "types": ["website", "webpage"],
+  "tags": ["亮蓝", "工具", "工作台", "明暗主题"],
+  "description": "亮蓝主色、苹方与明暗双主题，适用于展示网站和 Web 工具。",
+  "design": "references/design.md",
+  "cover": "previews/hub.png",
+  "tokens": "assets/tokens.json",
+  "components": "assets/components.html",
+  "examples": [
+    {"name":"小组资源","path":"examples/hub.html"},
+    {"name":"设计记录","path":"examples/report.html"},
+    {"name":"资料库","path":"examples/tool.html"}
+  ]
+}

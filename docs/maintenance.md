@@ -4,7 +4,7 @@
 
 ## 本地查看
 
-需要 Node.js 22+ 和 Python 3。无需安装 npm 依赖。
+需要 Node.js 22+ 和 Python 3。首次运行或锁文件变化后先执行 `npm ci`。
 
 ```sh
 npm run dev
@@ -12,9 +12,35 @@ npm run dev
 
 打开终端打印的本地地址。`npm run build` 生成静态站点；`npm run check` 检查 Token、对比度、资源引用和 Skill 本地链接。文字对比度低于 4.5:1 时仅提示，不阻止检查或部署；焦点对比度及其他检查仍会拦截错误。
 
-## 给 AI 使用
+## 新增规范
 
-网站构建同时发布 `ai-guide.md`、`llms.txt` 与完整的 `skills/aha-web-design/`。首页链接到 AI 使用说明，临时使用不再要求访问 Git；用户明确要求长期安装时，仍从 Git 获取完整目录并记录来源提交。文档使用相对链接，以兼容 `/webui/` 部署前缀。`system/` 保留供现有预览使用，两份发布路径均由同一份资产生成并检查同步。
+1. 在 `skills/` 下新建一个目录，例如 `studio-notes`。目录名也是永久链接中的 ID，用小写英文字母、数字和单连字符，最多 64 字符。
+2. 写一份 `DESIGN.md`，用一级标题命名规范，二级标题组织规则。支持 Markdown 表格、列表和代码块。正文不嵌入原始 HTML。可在同目录放置 16∶9 的 `cover.png`、`cover.webp` 或 `cover.jpg` 作为封面。
+3. 默认分类为单页，版本为 0.1.0。需要自定义时加上下面的 `spec.json`。只保留实际提供的字段和文件。
+
+```json
+{
+  "name": "工作室汇报",
+  "version": "0.1.0",
+  "types": ["ppt"],
+  "description": "适用于工作室的项目回顾。",
+  "tags": ["复盘", "项目"],
+  "design": "DESIGN.md",
+  "cover": "cover.png",
+  "examples": [{"name":"季度回顾","path":"examples/index.html"}],
+  "template": "assets/template.potx"
+}
+```
+
+类型可组合 `website`、`webpage` 和 `ppt`。资源路径相对规范目录。示例 HTML 应有一个一级标题，并使用包内相对路径。先检查源码与素材的发布权限，目录内所有公开文件都会随站点和 ZIP 分发。只接入已审查的可信内容，不能放密钥、符号链接、外部仓库或未经审查的脚本。
+
+提供 `SKILL.md` 时保留原文，其中的 name 要与目录名一致。省略时自动生成基础指令，只写入构建产物。已有 Skill 可用 design 字段指向实际规则正文。规范有专用工作流时应自行提供完整指令。
+
+运行 `npm run dev` 检查封面、正文、示例与复制地址。运行 `npm run check` 校验链接和压缩包。更新同一套规范时保留目录名，调整版本并同步更新示例和截图。构建会重新生成目录、AI 入口和当前版本下载包，历史版本在 Git 中维护。
+
+## Aha Web Design 的接入
+
+网站构建同时发布 `ai-guide.md`、`llms.txt` 与完整的 `skills/aha-web-design/`。Aha 详情页链接到 AI 使用说明，临时使用不再要求访问 Git；用户明确要求长期安装时，仍从 Git 获取完整目录并记录来源提交。文档使用相对链接，以兼容 `/webui/` 部署前缀。`system/` 保留供现有预览使用，两份发布路径均由同一份资产生成并检查同步。
 
 ### 用户级安装（默认）
 
@@ -73,7 +99,7 @@ React 示例依赖目标项目已配置好的 React、shadcn/ui 及 `@/component
 
 本仓库的 Agent 默认入口是根目录 `AGENTS.md`。先读 Skill，再按任务读取规则；组件复用现有资产，避免为每个页面重新定义样式。
 
-修改组件只改 `assets/components.html` 中的模板，不在 `site/index.html` 或 `site/app.js` 中另写一份示例。原生交互示例共用 `web.js`；复制后同时引入 tokens.css、web.css 与 web.js，重复使用时同步修改 ID 及其引用。
+修改组件只改 `assets/components.html` 中的模板，不在 `site/aha.html` 或 `site/app.js` 中另写一份示例。原生交互示例共用 `web.js`；复制后同时引入 tokens.css、web.css 与 web.js，重复使用时同步修改 ID 及其引用。
 
 每次修改后运行 `npm run build` 和 `npm run check`。检查覆盖规范入口、源文件与生成物同步、组件模板同步、颜色 Token、黑白灰基础色、禁用描边、青白渐变、对比度及 HTML 引用。修改检查器时运行 `npm run test:design`，用违规样例验证拦截能力。检查覆盖当前仓库的 CSS、HTML、SVG 和常见 JS / TSX 样式写法，不能替代浏览器或目标 React 工程验证。
 

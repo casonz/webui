@@ -1,4 +1,10 @@
-# Aha-web-design
+# 设计规范库
+
+首页按网站、单页和 PPT 展示规范。选中一套，点击「复制给 AI」，将复制的内容附在任务后面。AI 需要能访问该地址。离线使用可下载并解压完整 Skill。
+
+本地首次运行需要 Node.js 22+ 和 Python 3，执行 `npm ci`、`npm run dev`。新增规范见 [维护说明](docs/maintenance.md)。发布前运行 `npm run build` 和 `npm run check`。
+
+## Aha Web Design
 
 亮蓝主色、苹方优先、明暗双模式。用于独立 HTML 和 Web 页面。
 
@@ -6,7 +12,7 @@
 
 给能访问内网的 AI 一句需求即可：
 
-> 做一个留言板，设计参考 https://some.woa.com/webui/
+> 做一个留言板，设计参考 https://some.woa.com/webui/specs/aha-web-design/
 
 网站提供 [AI 使用说明](https://some.woa.com/webui/ai-guide.md) 和完整规范、组件与资产。默认仅用于本次任务，不安装 Skill，也不修改目标项目的 AGENTS.md。AI 无法访问或读取不完整时应明确说明。
 
@@ -34,7 +40,7 @@
 
 ### 明确入口，按需读取
 
-首页通过普通链接提供 [AI 使用说明](site/ai-guide.md)，其中列出规范、页面模式、组件与资产的读取路径。[llms.txt](site/llms.txt) 提供补充导航，不假设所有 AI 都会自动发现或遵循它。
+Aha 详情页通过普通链接提供 [AI 使用说明](site/ai-guide.md)，其中列出规范、页面模式、组件与资产的读取路径。[llms.txt](site/llms.txt) 提供补充导航，不假设所有 AI 都会自动发现或遵循它。
 
 [SKILL.md](skills/aha-web-design/SKILL.md) 组织读取顺序：先读视觉规范，再按页面任务选择模式；已有 React 项目再读 React 接入说明。这样不用在每次提示词里重复整套规则，也避免每个小任务都加载所有资料。
 

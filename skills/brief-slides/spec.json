@@ -1,0 +1,10 @@
+{
+  "name": "极简汇报",
+  "version": "0.1.0",
+  "types": ["ppt"],
+  "sample": true,
+  "tags": ["幻灯片", "总结", "季度", "演示", "数据"],
+  "description": "16∶9 汇报版式，用大数字和短句呈现结论。",
+  "cover": "cover.png",
+  "examples": [{"name":"季度回顾","path":"examples/index.html"}]
+}
